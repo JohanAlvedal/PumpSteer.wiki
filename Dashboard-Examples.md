@@ -406,4 +406,4 @@ card:
 
 ## 🎯 Nästa steg
 
-Efter att du skapat din dashboard, kolla [[Advanced Troubleshooting](https://claude.ai/chat/Advanced-Troubleshooting)](Advanced-Troubleshooting) för tips om felsökning och optimering!
+Efter att du skapat din dashboard, kolla [[Advanced Troubleshooting](https://github.com/JohanAlvedal/PumpSteer/wiki/Advanced%E2%80%90Troubleshooting)](Advanced-Troubleshooting) för tips om felsökning och optimering!
