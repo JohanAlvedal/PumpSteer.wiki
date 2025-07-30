@@ -370,4 +370,4 @@ Använd exakt dessa namn när du konfigurerar PumpSteer:
 - `input_text.hourly_forecast_temperatures`
 
 ## 🎯 **Nästa steg:**
-Efter installation, gå till [[Dashboard Examples](https://claude.ai/chat/Dashboard-Examples)](Dashboard-Examples) för att skapa snygga kontrollpaneler!
+Efter installation, gå till [[Dashboard Examples](https://github.com/JohanAlvedal/PumpSteer/wiki/Dashboard-Examples) för att skapa snygga kontrollpaneler!
