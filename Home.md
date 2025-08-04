@@ -51,13 +51,13 @@ Följ guiderna i denna ordning:
 - AI/ML inställningar
 - Avancerade alternativ
 
-### 4. [[📊 Dashboard och Övervakning](https://claude.ai/chat/dashboard-guide)](dashboard-guide)
+### 4. [[📊 Dashboard och Övervakning](https://XXXXXXX/dashboard-guide)](dashboard-guide)
 **VISUALISERING** - Skapa snygga dashboards
 - Färdiga Lovelace-kort
 - Grafer och statistik
 - Statusövervakning
 
-### 5. [[🛠️ Felsökning och Support](https://claude.ai/chat/troubleshooting-guide)](troubleshooting-guide)
+### 5. [[🛠️ Felsökning och Support](https://XXXXXXX/chat/troubleshooting-guide)](troubleshooting-guide)
 **HJÄLP** - Lösningar på vanliga problem
 - Vanliga fel och fixes
 - Debug-instruktioner
