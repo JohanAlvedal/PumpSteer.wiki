@@ -14,7 +14,7 @@
 <p><a href="https://www.ohmigo.io/product-page/ohmigo-ohm-on-wifi"><strong>OhmOnWifi</strong></a> är den perfekta professionella lösningen:</p>
 <h3>💰 Kostnad och beställning:</h3>
 <ul>
-<li><strong>Pris:</strong> Ca 500-800 SEK</li>
+<li><strong>Pris:</strong> Ca 1000 SEK</li>
 <li><strong>Beställ från:</strong> <a href="https://www.ohmigo.io/">Ohmigo.io</a></li>
 <li><strong>Leveranstid:</strong> 1-2 veckor</li>
 <li><strong>Garanti:</strong> Professionell produkt med support</li>
