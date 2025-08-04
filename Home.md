@@ -1,373 +1,159 @@
-# Package Installation Guide
+# PumpSteer - Intelligent Värmepumpskontroll för Home Assistant
 
-## 🎯 Översikt
+PumpSteer är en avancerad Home Assistant-integration som optimerar din värmepump baserat på elpriser, väderprognos och maskininlärning. Systemet kan spara pengar genom att värma när elen är billig och undvika dyr uppvärmning.
 
-Package-filen är det enklaste sättet att komma igång med PumpSteer. Den innehåller alla nödvändiga helper-entiteter, template-sensorer och automationer i en enda fil.
+## 🎯 Vad gör PumpSteer?
 
-## 🚀 Snabbstart
+- **Smart temperaturkontroll** - Justerar värmepumpens "fake" utomhustemperatur för optimal drift
+- **Elprisoptimering** - Värmer när elen är billig, bromsar när den är dyr
+- **Pre-boost** - Värmar i förväg innan kalla och dyra perioder
+- **AI-lärande** - Lär sig ditt hus och optimerar automatiskt
+- **Semesterläge** - Sänker temperaturen automatiskt under semester
 
-### **Steg 1: Ladda ner package-filen**
-Spara följande som `packages/pumpsteer.yaml` i din Home Assistant konfiguration:
+---
 
-```yaml
-# PumpSteer Package - Komplett konfiguration
-# Placera i: config/packages/pumpsteer.yaml
+## 📋 Systemkrav
 
-input_number:
-  pumpsteer_aggressiveness:
-    name: PumpSteer Aggressiveness
-    min: 0
-    max: 5
-    step: 0.1
-    unit_of_measurement: "level"
-    icon: mdi:lightning-bolt-circle
-    mode: box
-    initial: 0.0
+### Obligatoriska sensorer som du måste ha:
+- ✅ **Inomhustemperatur-sensor** (t.ex. från termostat eller separat sensor)
+- ✅ **Utomhustemperatur-sensor** (från väder-integration eller egen sensor)
+- ✅ **Elpris-sensor** (från Nordpool, Tibber, eller liknande)
+- ✅ **Väg att manipulera värmepumpens utomhustemperatur** (OhmOnWifi, ESPHome, etc.)
 
-  pumpsteer_summer_threshold:
-    name: Summer Mode Threshold
-    min: 0
-    max: 30
-    step: 0.5
-    unit_of_measurement: "°C"
-    mode: box
-    initial: 18.0
+### Rekommenderade integrationer:
+- 📡 **Nordpool** eller **Tibber** för elpriser
+- 🌤️ **Met.no** eller **OpenWeatherMap** för väderprognos
+- 🏠 **Värmepump-integration** som kan ta emot temperaturdata
 
-  indoor_target_temperature:
-    name: Indoor Target Temperature
-    min: 16
-    max: 27
-    step: 0.5
-    unit_of_measurement: "°C"
-    icon: mdi:thermometer
-    mode: box
-    initial: 21.0
+---
 
-  house_inertia:
-    name: House Inertia
-    min: 0.5
-    max: 5.0
-    step: 0.1
-    icon: mdi:home-thermometer
-    mode: box
-    initial: 1.0
+## 📚 Installationsguider
 
-  integral_temp_error:
-    name: "Integral Temperature Error"
-    min: -1000
-    max: 1000
-    step: 0.1
-    unit_of_measurement: "°C·h"
-    mode: box
-    initial: 0
+Följ guiderna i denna ordning:
 
-  pumpsteer_integral_gain:
-    name: "PumpSteer Integral Gain"
-    min: 0.0
-    max: 1.0
-    step: 0.01
-    mode: slider
-    unit_of_measurement: ""
-    icon: mdi:tune
-    initial: 0.05
+### 1. [[📦 Installation och Grundkonfiguration](https://claude.ai/chat/installation-guide)](installation-guide)
+**BÖRJA HÄR!** - Steg-för-steg installation via HACS och grundläggande setup
+- Paketfiler och helper-entiteter
+- Custom repository i HACS
+- Temperaturprognos-automation
 
-input_text:
-  hourly_forecast_temperatures:
-    name: Hourly Forecast Temperatures
-    max: 500
-    initial: ""
+### 2. [[🔌 Värmepumpskoppling](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)
+**KRITISKT!** - Hur du kopplar PumpSteer till din värmepump
+- OhmOnWifi från Ohmigo (rekommenderat)
+- ESPHome DIY-lösningar
+- Märkesspecifika integrationer
 
-input_boolean:
-  holiday_mode:
-    name: Semestermode aktivt
-    icon: mdi:beach
-    initial: false
+### 3. [[⚙️ Konfiguration och Inställningar](https://claude.ai/chat/configuration-guide)](configuration-guide)
+**OPTIMERING** - Detaljerad guide för alla inställningar
+- Aggressivitet och husets tröghet
+- AI/ML inställningar
+- Avancerade alternativ
 
-input_datetime:
-  holiday_start:
-    name: Semester börjar
-    has_date: true
-    has_time: true
+### 4. [[📊 Dashboard och Övervakning](https://claude.ai/chat/dashboard-guide)](dashboard-guide)
+**VISUALISERING** - Skapa snygga dashboards
+- Färdiga Lovelace-kort
+- Grafer och statistik
+- Statusövervakning
 
-  holiday_end:
-    name: Semester slutar
-    has_date: true
-    has_time: true
+### 5. [[🛠️ Felsökning och Support](https://claude.ai/chat/troubleshooting-guide)](troubleshooting-guide)
+**HJÄLP** - Lösningar på vanliga problem
+- Vanliga fel och fixes
+- Debug-instruktioner
+- Community support
 
-input_select:
-  pumpsteer_price_model:
-    name: "PumpSteer Price Model"
-    options:
-      - "hybrid"
-      - "percentiles"
-    initial: "hybrid"
-    icon: mdi:chart-line
+---
 
-template:
-  - sensor:
-      - name: "Real Outdoor Temperature"
-        state: >
-          {{ state_attr('sensor.pumpsteer', 'Outdoor Temperature') | default('unavailable') }}
-        unit_of_measurement: "°C"
-        device_class: temperature
-        availability: >
-          {{ state_attr('sensor.pumpsteer', 'Outdoor Temperature') is not none }}
+## 🚀 Quick Start Checklist
 
-      - name: "VirtualOutdoorTemp Tempdiff"
-        state: >
-          {% set fake = states('sensor.pumpsteer') | float(0) %}
-          {% set real = state_attr('sensor.pumpsteer', 'Outdoor Temperature') | float(0) %}
-          {{ (fake - real) | round(1) }}
-        unit_of_measurement: "°C"
-        icon: mdi:thermometer-minus
-        availability: >
-          {{ states('sensor.pumpsteer') not in ['unavailable', 'unknown'] }}
+**Innan du börjar:**
+- [ ] Home Assistant körs stabilt
+- [ ] Du har elpriser i HA (Nordpool/Tibber)
+- [ ] Du har väderintegrationer
+- [ ] Du kan modifiera värmepumpens temperaturgivare
 
-      - name: "PumpSteer Indoor Target Diff"
-        state: >
-          {% set actual = state_attr('sensor.pumpsteer', 'Indoor Temperature') | float(0) %}
-          {% set target = state_attr('sensor.pumpsteer', 'Target Temperature') | float(0) %}
-          {{ (actual - target) | round(1) }}
-        unit_of_measurement: "°C"
-        icon: mdi:home-thermometer-outline
-        availability: >
-          {{ state_attr('sensor.pumpsteer', 'Indoor Temperature') is not none }}
+**Installation (30-60 minuter):**
+- [ ] Installera paketfilen först
+- [ ] Skapa temperaturprognos-automation
+- [ ] Lägg till PumpSteer via HACS custom repository
+- [ ] Konfigurera integration med dina sensorer
+- [ ] Koppla till värmepumpen (OhmOnWifi etc.)
+- [ ] Testa att allt fungerar
 
-      - name: "PumpSteer Operating Mode"
-        state: >
-          {{ state_attr('sensor.pumpsteer', 'Mode') | default('unknown') | title }}
-        icon: >
-          {% set mode = state_attr('sensor.pumpsteer', 'Mode') %}
-          {% if mode == 'preboost' %}
-            mdi:flash
-          {% elif mode == 'heating' %}
-            mdi:fire
-          {% elif mode == 'cooling' %}
-            mdi:snowflake
-          {% elif mode == 'neutral' %}
-            mdi:pause-circle
-          {% elif mode == 'summer_mode' %}
-            mdi:weather-sunny
-          {% elif mode in ['braking_by_price', 'braking_by_temp'] %}
-            mdi:car-brake-alert
-          {% elif mode == 'passthrough' %}
-            mdi:transit-connection-variant
-          {% elif mode == 'error' %}
-            mdi:alert-circle
-          {% else %}
-            mdi:help-circle
-          {% endif %}
+**Första veckan:**
+- [ ] Låt systemet samla data (AI-inlärning)
+- [ ] Övervaka temperaturer och comfort
+- [ ] Justera aggressivitet vid behov
+- [ ] Aktivera Auto-Tune för automatisk optimering
 
-      - name: "PumpSteer Status Summary"
-        state: >
-          {% set mode = state_attr('sensor.pumpsteer', 'Mode') | default('unknown') %}
-          {% set price_cat = state_attr('sensor.pumpsteer', 'Price Category') | default('unknown') %}
-          {% set temp_diff = state_attr('sensor.pumpsteer', 'Temp Error (°C)') | default(0) | float %}
-          
-          {% if mode == 'preboost' %}
-            🔥 Pre-boost aktiv
-          {% elif mode == 'braking_by_price' %}
-            💰 Prisbromsning ({{ price_cat.split('(')[0].strip() if '(' in price_cat else price_cat }})
-          {% elif mode == 'braking_by_temp' %}
-            🌡️ Temperaturbromsning ({{ temp_diff | round(1) }}°C över mål)
-          {% elif mode == 'heating' %}
-            🔥 Uppvärmning ({{ temp_diff | round(1) }}°C under mål)
-          {% elif mode == 'cooling' %}
-            ❄️ Kylning ({{ temp_diff | round(1) }}°C över mål)
-          {% elif mode == 'summer_mode' %}
-            ☀️ Sommarläge
-          {% elif mode == 'neutral' %}
-            ⚖️ Neutral (±{{ temp_diff | abs | round(1) }}°C)
-          {% elif mode == 'holiday' %}
-            🏖️ Semesterläge
-          {% else %}
-            ❓ {{ mode | title }}
-          {% endif %}
+---
 
-      - name: "PumpSteer Current Price Level"
-        unit_of_measurement: "%"
-        state: >
-          {% set price = state_attr('sensor.pumpsteer', 'Current Price') | float(0) %}
-          {% set max_price = state_attr('sensor.pumpsteer', 'Max Price') | float(1) %}
-          {{ (price / max_price * 100) | round(0) }}
-        icon: mdi:cash-percent
-        availability: >
-          {{ state_attr('sensor.pumpsteer', 'Current Price') is not none }}
+## 💡 Viktiga koncept
 
-      - name: "PumpSteer Efficiency Score"
-        unit_of_measurement: "%"
-        state: >
-          {% set temp_error = state_attr('sensor.pumpsteer', 'Temp Error (°C)') | default(0) | abs | float %}
-          {% set saving_potential = state_attr('sensor.pumpsteer', 'Saving Potential (SEK/kWh)') | default(0) | float %}
-          
-          {% set comfort_score = 100 - (temp_error * 20) %}
-          {% set comfort_score = [0, comfort_score] | max %}
-          
-          {% set cost_score = (saving_potential * 25) | round(0) %}
-          {% set cost_score = [0, cost_score] | min(100) %}
-          
-          {{ ((comfort_score + cost_score) / 2) | round(0) }}
-        icon: mdi:medal
-        state_class: measurement
+### Aggressivitet (0-5)
+Hur mycket PumpSteer prioriterar besparingar över komfort:
+- **0** = Ingen optimering (vanlig termostat)
+- **3** = Balanserad (rekommenderat att börja med)
+- **5** = Maximal besparing
 
-automation:
-  - alias: "PumpSteer - Update Temperature Forecast"
-    description: "Uppdatera temperaturprognos för PumpSteer pre-boost"
-    trigger:
-      - platform: time_pattern
-        minutes: "/30"
-      - platform: homeassistant
-        event: start
-    condition:
-      - condition: template
-        value_template: >
-          {{ has_value('weather.home') or has_value('weather.forecast') }}
-    action:
-      - service: input_text.set_value
-        target:
-          entity_id: input_text.hourly_forecast_temperatures
-        data:
-          value: >
-            {% if state_attr('weather.home', 'forecast') %}
-              {% set forecast = state_attr('weather.home', 'forecast') %}
-            {% elif state_attr('weather.forecast', 'forecast') %}
-              {% set forecast = state_attr('weather.forecast', 'forecast') %}
-            {% else %}
-              {% set forecast = [] %}
-            {% endif %}
-            
-            {% set temps = [] %}
-            {% for item in forecast[:24] %}
-              {% if item.temperature is defined %}
-                {% set temps = temps + [item.temperature] %}
-              {% endif %}
-            {% endfor %}
-            
-            {% if temps | length > 0 %}
-              {{ temps | join(',') }}
-            {% else %}
-              {{ states('input_text.hourly_forecast_temperatures') }}
-            {% endif %}
+### Husets Tröghet (0.1-5.0)  
+Hur snabbt ditt hus reagerar på temperaturändringar:
+- **1.0** = Snabbt hus (lätt, bra ventilation)
+- **2.0** = Normalt hus (standard isolering)
+- **4.0** = Trögt hus (tjock isolering, massivt)
 
-  - alias: "PumpSteer - High Price Alert"
-    description: "Notifiering vid mycket höga elpriser"
-    trigger:
-      - platform: template
-        value_template: >
-          {{ 'very_expensive' in (state_attr('sensor.pumpsteer', 'Price Category') | default('')) }}
-    condition:
-      - condition: template
-        value_template: >
-          {{ trigger.to_state.attributes.get('Price Category') != trigger.from_state.attributes.get('Price Category') }}
-    action:
-      - service: persistent_notification.create
-        data:
-          title: "⚡ Mycket högt elpris!"
-          message: >
-            PumpSteer har aktiverat prisbromsning.
-            
-            💰 Pris: {{ state_attr('sensor.pumpsteer', 'Current Price') }} SEK/kWh
-            📊 Kategori: {{ state_attr('sensor.pumpsteer', 'Price Category') }}
-            🏠 Läge: {{ state_attr('sensor.pumpsteer', 'Mode') | title }}
-          notification_id: "pumpsteer_high_price"
+### Pre-boost
+Systemet värmer i förväg när det förutsäger:
+- Kall väderperiod OCH
+- Höga elpriser samtidigt
 
-utility_meter:
-  pumpsteer_daily_efficiency:
-    source: sensor.pumpsteer_efficiency_score
-    cycle: daily
-```
+---
 
-### **Steg 2: Aktivera packages**
-Lägg till i din `configuration.yaml`:
+## 🎉 Fördelar med PumpSteer
 
-```yaml
-homeassistant:
-  packages: !include_dir_named packages
-```
+### 💰 Ekonomiska fördelar:
+- **10-30% lägre värmekostnader** genom smart timing
+- **Undviker dyra pristoppar** automatiskt
+- **Optimerar pre-boost** för bästa kostnad/nytta
 
-### **Steg 3: Starta om Home Assistant**
-Starta om för att ladda alla nya entiteter.
+### 🏠 Komfortfördelar:
+- **Bibehåller önskad temperatur** med smart styrning
+- **Förutsäger behov** och värmer i förväg
+- **Lär sig ditt hus** och optimerar över tid
 
-### **Steg 4: Konfigurera PumpSteer Integration**
-Gå till **Inställningar** → **Enheter & tjänster** → **PumpSteer** → **Konfigurera**
+### 🤖 AI-fördelar:
+- **Automatisk optimering** av alla inställningar
+- **Kontinuerlig förbättring** baserat på prestanda
+- **Personliga rekommendationer** för ditt hus
 
-Använd dessa entity-namn:
-- **Target Temperature**: `input_number.indoor_target_temperature`
-- **Summer Threshold**: `input_number.pumpsteer_summer_threshold`
-- **Temperature Forecast**: `input_text.hourly_forecast_temperatures`
-- **Holiday Mode**: `input_boolean.holiday_mode`
-- **Holiday Start**: `input_datetime.holiday_start`
-- **Holiday End**: `input_datetime.holiday_end`
+---
 
-## ✅ **Vad du får:**
+## 🆘 Support och Community
 
-### **Helper-entiteter:**
-- ✅ Aggressiveness kontroll (0-5)
-- ✅ Hus-tröghet inställning
-- ✅ Måltemperatur kontroll
-- ✅ Sommartröskel
-- ✅ Semesterläge med datum
-- ✅ Prismodell-väljare
+- 💬 **GitHub Issues:** [[Rapportera buggar](https://github.com/JohanAlvedal/pumpsteer/issues)](https://github.com/JohanAlvedal/pumpsteer/issues)
+- 📖 **Detaljerad dokumentation:** Använd navigationen ovan
+- 🏠 **Home Assistant Community:** [[Community Forum](https://community.home-assistant.io/)](https://community.home-assistant.io/)
+- 📱 **Discord/Slack:** [PumpSteer Community] (om tillgängligt)
 
-### **Template-sensorer:**
-- ✅ `sensor.pumpsteer_status_summary` - Läsbar status med emojis
-- ✅ `sensor.pumpsteer_operating_mode` - Driftsläge med ikoner
-- ✅ `sensor.virtualoputdoortemp_tempdiff` - Temperaturjustering
-- ✅ `sensor.pumpsteer_indoor_target_diff` - Måltemperatur-avvikelse
-- ✅ `sensor.pumpsteer_efficiency_score` - Prestanda-indikator
-- ✅ `sensor.pumpsteer_current_price_level` - Prisnivå i procent
+---
 
-### **Automationer:**
-- ✅ Automatisk temperaturprognos-uppdatering
-- ✅ Notifieringar vid höga elpriser
-- ✅ Statistik med utility meters
+## ⚡ Senaste nytt
 
-## 🔧 **Anpassningar:**
+**Version 1.3.1-beta:**
+- ✨ Förbättrad ML-algoritm med auto-tune
+- 🔧 Bättre pre-boost timing
+- 🐛 Bugfixar för stabilitet
+- 📊 Nya dashboard-komponenter
 
-### **Ändra väder-entity:**
-Om din väder-entity inte heter `weather.home` eller `weather.forecast`, uppdatera automationen:
+**Kommande funktioner:**
+- 🌡️ Multi-zon stöd
+- 📱 Mobilapp
+- ☁️ Cloud-baserad optimering
+- 🔌 Fler värmepump-integrationer
 
-```yaml
-# I automation "PumpSteer - Update Temperature Forecast"
-# Ändra denna rad:
-{{ has_value('weather.din_vader_entity') }}
+---
 
-# Och denna:
-{% set forecast = state_attr('weather.din_vader_entity', 'forecast') %}
-```
+**Redo att börja? Gå till [[📦 Installation och Grundkonfiguration](https://claude.ai/chat/installation-guide)](installation-guide)!**
 
-### **Anpassa notifieringar:**
-Ändra från `persistent_notification` till din mobilapp:
+---
 
-```yaml
-# Ändra denna del i automation "PumpSteer - High Price Alert":
-action:
-  - service: notify.mobile_app_din_telefon  # Istället för persistent_notification
-    data:
-      title: "⚡ Mycket högt elpris!"
-      message: "PumpSteer har aktiverat prisbromsning..."
-```
-
-## ⚠️ **Vanliga problem:**
-
-### **Problem: Template-sensorer visas inte**
-**Lösning:**
-1. Kontrollera att `packages` är aktiverat i `configuration.yaml`
-2. Starta om Home Assistant helt
-3. Kolla loggar för template-fel
-
-### **Problem: Temperaturprognos uppdateras inte**
-**Lösning:**
-1. Kontrollera att ditt väder-entity finns och fungerar
-2. Uppdatera entity-namnet i automationen
-3. Testa manuellt i Developer Tools > Template
-
-### **Problem: PumpSteer hittar inte entities**
-**Lösning:**
-Använd exakt dessa namn när du konfigurerar PumpSteer:
-- `input_number.indoor_target_temperature`
-- `input_number.pumpsteer_summer_threshold`
-- `input_text.hourly_forecast_temperatures`
-
-## 🎯 **Nästa steg:**
-Efter installation, gå till [[Dashboard Examples](https://github.com/JohanAlvedal/PumpSteer/wiki/Dashboard-Examples) för att skapa snygga kontrollpaneler!
+*Version: 1.3.1-beta | Författare: @johanalvedal | Licens: MIT*
