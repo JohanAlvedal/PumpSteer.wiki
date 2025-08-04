@@ -45,7 +45,7 @@ Följ guiderna i denna ordning:
 - ESPHome DIY-lösningar
 - Märkesspecifika integrationer
 
-### 3. [[⚙️ Konfiguration och Inställningar](https://claude.ai/chat/configuration-guide)](configuration-guide)
+### 3. [[⚙️ Konfiguration och Inställningar](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](configuration-guide)
 **OPTIMERING** - Detaljerad guide för alla inställningar
 - Aggressivitet och husets tröghet
 - AI/ML inställningar
