@@ -1,4 +1,3 @@
-# PumpSteer - Intelligent Värmepumpskontroll för Home Assistant
 
 PumpSteer är en avancerad Home Assistant-integration som optimerar din värmepump baserat på elpriser, väderprognos och maskininlärning. Systemet kan spara pengar genom att värma när elen är billig och undvika dyr uppvärmning.
 
