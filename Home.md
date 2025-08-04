@@ -33,13 +33,13 @@ PumpSteer är en avancerad Home Assistant-integration som optimerar din värmepu
 
 Följ guiderna i denna ordning:
 
-### 1. [[📦 Installation och Grundkonfiguration](https://claude.ai/chat/installation-guide)](installation-guide)
+### 1. [[📦 Installation och Grundkonfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](installation-guide)
 **BÖRJA HÄR!** - Steg-för-steg installation via HACS och grundläggande setup
 - Paketfiler och helper-entiteter
 - Custom repository i HACS
 - Temperaturprognos-automation
 
-### 2. [[🔌 Värmepumpskoppling](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)
+### 2. [[🔌 Värmepumpskoppling](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-V%C3%A4rmepumpskoppling)](heat-pump-connection)
 **KRITISKT!** - Hur du kopplar PumpSteer till din värmepump
 - OhmOnWifi från Ohmigo (rekommenderat)
 - ESPHome DIY-lösningar
@@ -154,7 +154,7 @@ Systemet värmer i förväg när det förutsäger:
 
 ---
 
-**Redo att börja? Gå till [[📦 Installation och Grundkonfiguration](https://claude.ai/chat/installation-guide)](installation-guide)!**
+**Redo att börja? Gå till [[📦 Installation och Grundkonfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](installation-guide)!**
 
 ---
 
