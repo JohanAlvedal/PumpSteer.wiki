@@ -1,5 +1,5 @@
 
-**← [[Tillbaka till huvudguiden](https://claude.ai/chat/main-guide)](main-guide)**
+**← [[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide)**
 
 Detta är den viktigaste guiden - följ stegen exakt i denna ordning!
 
@@ -228,10 +228,10 @@ input_boolean.autotune_inertia: "on"  # Låt AI optimera automatiskt
 
 **Installation klar? Fortsätt med:**
 
-1. **[[🔌 Värmepumpskoppling](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)** - Koppla PumpSteer till din värmepump
-2. **[[⚙️ Konfiguration](https://claude.ai/chat/configuration-guide)](configuration-guide)** - Finjustera alla inställningar  
-3. **[[📊 Dashboard](https://claude.ai/chat/dashboard-guide)](dashboard-guide)** - Skapa snygg övervakning
+1. **[[🔌 Värmepumpskoppling](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-V%C3%A4rmepumpskoppling)](heat-pump-connection)** - Koppla PumpSteer till din värmepump
+2. **[[⚙️ Konfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](configuration-guide)** - Finjustera alla inställningar  
+3. **[[📊 Dashboard](https://XXXXXX/chat/dashboard-guide)](dashboard-guide)** - Skapa snygg övervakning
 
 ---
 
-**← [[Tillbaka till huvudguiden](https://claude.ai/chat/main-guide)](main-guide) | [[Nästa: Värmepumpskoppling →](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)**
+**← [[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide) | [[Nästa: Värmepumpskoppling →](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)**
