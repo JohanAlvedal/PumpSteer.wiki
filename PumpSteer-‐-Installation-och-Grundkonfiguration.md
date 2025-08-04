@@ -49,7 +49,7 @@ actions:
     action: weather.get_forecasts
   - alias: "Skapa temperatursträng"
     variables:
-      hourly_forecast: "{{ forecast_result['weather.openweathermap'].forecast }}"
+      hourly_forecast: "{{ forecast_result['weather.openweathermap'].forecast }}" # ÄNDRA TILL DIN VÄDERENTITET
       temperature_string: |-
         {{ hourly_forecast[:24] | map(attribute='temperature') | join(',') }}
   - alias: "Spara till input_text"
