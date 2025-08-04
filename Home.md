@@ -1,4 +1,4 @@
-Welcome to the PumpSteer wiki!
+# Denna sida är under uppbyggnad så vissa delar är inte klara 
 
 # PumpSteer - Intelligent Värmepumpskontroll för Home Assistant
 
