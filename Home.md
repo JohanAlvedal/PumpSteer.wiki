@@ -146,12 +146,6 @@ Systemet värmer i förväg när det förutsäger:
 - 🐛 Bugfixar för stabilitet
 - 📊 Nya dashboard-komponenter
 
-**Kommande funktioner:**
-- 🌡️ Multi-zon stöd
-- 📱 Mobilapp
-- ☁️ Cloud-baserad optimering
-- 🔌 Fler värmepump-integrationer
-
 ---
 
 **Redo att börja? Gå till [[📦 Installation och Grundkonfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](installation-guide)!**
