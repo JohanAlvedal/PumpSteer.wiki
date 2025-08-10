@@ -1,7 +1,3 @@
-
-
-## Grundläggande frågor
-
 ### Hur klassar PumpSteer elpriser?
 
 PumpSteer använder två olika metoder för att klassificera elpriser:
