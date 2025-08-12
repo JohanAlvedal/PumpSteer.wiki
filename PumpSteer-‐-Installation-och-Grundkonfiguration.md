@@ -11,8 +11,8 @@ Detta är den viktigaste guiden - följ stegen exakt i denna ordning!
 
 **Innan du installerar PumpSteer måste du skapa alla nödvändiga helper-entiteter:**
 
-1. **Skapa mappen** `/config/packages/` om den inte finns
-2. **Skapa filen** `/config/packages/pumpsteer.yaml`
+1. **Skapa mappen** `/packages/` om den inte finns
+2. **Skapa filen** `/packages/pumpsteer.yaml`
 3. **Kopiera innehållet** från `other/packages.yaml` (se GitHub)
 4. **Lägg till i configuration.yaml:**
    ```yaml
