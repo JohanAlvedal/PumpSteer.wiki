@@ -1,5 +1,4 @@
-
-**← [[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide)**
+**← [[[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide)**
 
 Detta är den viktigaste guiden - följ stegen exakt i denna ordning!
 
@@ -21,43 +20,27 @@ Detta är den viktigaste guiden - följ stegen exakt i denna ordning!
    ```
 5. **Starta om Home Assistant** - Nu skapas alla helper-entiteter automatiskt!
 
-### Steg 2: Skapa Temperaturprognos-automation (KRITISKT!)
+### Steg 2: Automatisera Temperaturprognos (FÖRENKLAT!)
 
-**Detta MÅSTE göras innan PumpSteer kan fungera korrekt:**
+**PumpSteer behöver timvis temperaturprognos i `input_text.hourly_forecast_temperatures`. Istället för manuell konfiguration, använd vår färdiga blueprint:**
 
-1. Gå till **Inställningar → Automationer & Scener**
-2. **Skapa ny automation**
-3. **Kopiera YAML-koden** från `other/automation_forecast.yaml` (se GitHub)
-4. **Anpassa väder-entiteten** till din (t.ex. `weather.openweathermap`)
-5. **Spara och aktivera** automationen
+[![Importera Blueprint](https://img.shields.io/badge/IMPORTERA%20BLUEPRINT%20TILL-MY%20🏠-41BDF5?style=for-the-badge&labelColor=54B4D3)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A//gist.githubusercontent.com/JohanAlvedal/48fb8b3e1ef5fc3a70b5c473be54e2fe/raw/blueprint.yaml)
 
-**Exempel automation:**
-```yaml
-alias: "Uppdatera Timvis Temperatur i Text"
-triggers:
-  - minutes: /30
-    trigger: time_pattern
-  - event: start
-    trigger: homeassistant
-actions:
-  - alias: "Hämta timvis väderprognos"
-    target:
-      entity_id: weather.openweathermap  # ÄNDRA TILL DIN VÄDERENTITET
-    data:
-      type: hourly
-    response_variable: forecast_result
-    action: weather.get_forecasts
-  - alias: "Skapa temperatursträng"
-    variables:
-      hourly_forecast: "{{ forecast_result['weather.openweathermap'].forecast }}" # ÄNDRA TILL DIN VÄDERENTITET
-      temperature_string: |-
-        {{ hourly_forecast[:24] | map(attribute='temperature') | join(',') }}
-  - alias: "Spara till input_text"
-    target:
-      entity_id: input_text.hourly_forecast_temperatures
-    data:
-      value: "{{ temperature_string }}"
-```
+#### Vad blueprinten gör:
+- 🔄 Hämtar automatiskt 24-timmars temperaturprognoser
+- 📊 Formaterar data som kommaseparerade värden för PumpSteer
+- ⏰ Uppdaterar på konfigurerbara intervall (standard: var 30:e minut)
+- 🌡️ Fungerar med SMHI, Met.no, OpenWeatherMap och fler
+
+#### Snabb Setup:
+1. **Importera blueprint** från knappen ovan
+2. **Skapa automation** med din väderentitet
+3. **Sätt mål** till `input_text.hourly_forecast_temperatures`
+4. **Konfigurera uppdateringsintervall** (rekommenderat: var 30:e minut)
+
+När den är konfigurerad får PumpSteer automatiskt färsk väderdata för optimala värmebeslut utan manuell intervention.
+
+---
 
 ### Steg 3: Ladda ner PumpSteer via HACS
 
@@ -110,15 +93,15 @@ Kontrollera att följande entiteter nu finns:
 
 ### Steg 6: Kontrollera att temperaturprognosen fungerar
 
-**Verifiera att automationen körs:**
+**Verifiera att blueprint-automationen körs:**
 1. Gå till **Utvecklarverktyg → States**
 2. Leta upp `input_text.hourly_forecast_temperatures`
 3. **Värdet ska innehålla** komma-separerade temperaturer: `12.5,11.8,10.2,...`
-4. **Om det är tomt:** Kolla att väder-entiteten är rätt i automationen
+4. **Om det är tomt:** Kontrollera att väderentiteten är rätt konfigurerad i blueprint-automationen
 
 **Manuell test av automation:**
 1. Gå till **Inställningar → Automationer & Scener**
-2. Hitta din temperaturprognos-automation
+2. Hitta din temperaturprognos-automation (skapad från blueprint)
 3. Klicka **Kör** för att testa
 
 ---
@@ -132,12 +115,6 @@ Du behöver dessa filer från `other/` mappen:
 - Skapar alla helper-entiteter automatiskt
 - Innehåller användbara template-sensorer  
 - Inkluderar notifikationer och automationer
-
-### 🤖 `other/automation_forecast.yaml`  
-**Exempel på temperaturprognos-automation**
-- Hämtar timvis väderdata
-- Fyller `input_text.hourly_forecast_temperatures`
-- Anpassa väder-entiteten till din setup
 
 ### 🎨 `other/pumpsteer_cards_for_lovelace`
 **Färdiga dashboard-kort** för snygg övervakning
@@ -157,7 +134,7 @@ Du behöver dessa filer från `other/` mappen:
 
 2. **Temperaturprognos uppdateras:**
    - `input_text.hourly_forecast_temperatures` har data
-   - Automation körs var 30:e minut
+   - Blueprint-automation körs var 30:e minut
 
 3. **Grundläggande funktionalitet:**
    ```yaml
@@ -215,12 +192,16 @@ input_boolean.autotune_inertia: "on"  # Låt AI optimera automatiskt
 - Starta om HA efter paketfil-installation
 
 ### Temperaturprognos är tom
-- **Lösning:** Kontrollera väder-entiteten i automationen
+- **Lösning:** Kontrollera väderentiteten i blueprint-automationen
 - Testa `{{ state_attr('weather.ditt_väder', 'forecast') }}` i Developer Tools
 
 ### "Invalid configuration" fel
 - **Lösning:** Kontrollera YAML-syntax i paketfilen
 - Använd YAML-validator online
+
+### Blueprint-automation fungerar inte
+- **Lösning:** Kontrollera att din väderentitet stödjer `weather.get_forecasts`
+- Verifiera att du valt rätt väderentitet vid blueprint-konfiguration
 
 ---
 
@@ -228,10 +209,10 @@ input_boolean.autotune_inertia: "on"  # Låt AI optimera automatiskt
 
 **Installation klar? Fortsätt med:**
 
-1. **[[🔌 Värmepumpskoppling](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-V%C3%A4rmepumpskoppling)](heat-pump-connection)** - Koppla PumpSteer till din värmepump
-2. **[[⚙️ Konfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](configuration-guide)** - Finjustera alla inställningar  
-3. **[[📊 Dashboard](https://XXXXXX/chat/dashboard-guide)](dashboard-guide)** - Skapa snygg övervakning
+1. **[[[🔌 Värmepumpskoppling](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-V%C3%A4rmepumpskoppling)](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-V%C3%A4rmepumpskoppling)](heat-pump-connection)** - Koppla PumpSteer till din värmepump
+2. **[[[⚙️ Konfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](configuration-guide)** - Finjustera alla inställningar  
+3. **[[[📊 Dashboard](https://xxxxxx/chat/dashboard-guide)](https://XXXXXX/chat/dashboard-guide)](dashboard-guide)** - Skapa snygg övervakning
 
 ---
 
-**← [[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide) | [[Nästa: Värmepumpskoppling →](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)**
+**← [[[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide) | [[[Nästa: Värmepumpskoppling →](https://claude.ai/chat/heat-pump-connection)](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)**
