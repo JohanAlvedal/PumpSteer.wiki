@@ -140,8 +140,8 @@ Du behöver dessa filer från `other/` mappen:
    ```yaml
    # Testa i Developer Tools → Templates
    {{ states('sensor.pumpsteer') }}  # Ska ge en temperatur
-   {{ state_attr('sensor.pumpsteer', 'Mode') }}  # Ska ge ett läge
-   {{ state_attr('sensor.pumpsteer', 'Status') }}  # Ska visa "OK"
+   {{ state_attr('sensor.pumpsteer', 'mode') }}  # Ska ge ett läge
+   {{ state_attr('sensor.pumpsteer', 'status') }}  # Ska visa "OK"
    ```
 
 4. **Inga fel i loggen:**
