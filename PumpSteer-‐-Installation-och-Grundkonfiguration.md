@@ -215,4 +215,4 @@ input_boolean.autotune_inertia: "on"  # Låt AI optimera automatiskt
 
 ---
 
-**← [[[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide) | [[[Nästa: Värmepumpskoppling →](https://claude.ai/chat/heat-pump-connection)](https://claude.ai/chat/heat-pump-connection)](heat-pump-connection)**
+**← [[[Tillbaka till huvudguiden](https://github.com/JohanAlvedal/PumpSteer/wiki)](https://github.com/JohanAlvedal/PumpSteer/wiki)](main-guide) | [[[Nästa: Värmepumpskoppling →]
