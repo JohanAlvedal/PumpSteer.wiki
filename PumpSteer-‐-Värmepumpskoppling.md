@@ -32,7 +32,7 @@
 <h3>🏠 Konfiguration i Home Assistant:</h3>
 <p><strong>Lägg till OhmOnWifi-integrationen:</strong></p>
 <ul>
-<li>Installera Ohmigos Home Assistant-integration</li>
+<li>Installera Ohmigos Home Assistant-MQTT</li>
 <li>Konfigurera enligt deras dokumentation</li>
 </ul>
 <p><strong>Skapa automation för att skicka PumpSteer-data:</strong></p>
