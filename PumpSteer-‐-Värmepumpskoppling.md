@@ -164,13 +164,3 @@ automation:
 ---
 
 ## ➡️ Nästa steg
-
-**Värmepumpskoppling klar? Fortsätt med:**
-
-1. **[[⚙️ Konfiguration och Inställningar](https://claude.ai/chat/configuration-guide)](configuration-guide)** - Finjustera alla parametrar
-2. **[[📊 Dashboard och Övervakning](https://claude.ai/chat/dashboard-guide)](dashboard-guide)** - Skapa snygg övervakning
-3. **[[🛠️ Felsökning](https://claude.ai/chat/troubleshooting-guide)](troubleshooting-guide)** - Lös vanliga problem
-
----
-
-**← [[Föregående: Installation](https://claude.ai/chat/installation-guide)](installation-guide) | [[Tillbaka till huvudguiden](https://claude.ai/chat/main-guide)](main-guide) | [[Nästa: Konfiguration →](https://claude.ai/chat/configuration-guide)](configuration-guide)**
