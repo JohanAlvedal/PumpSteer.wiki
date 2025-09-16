@@ -14,16 +14,8 @@
 ---
 
 ## ❓ Support & FAQ
-- [💡 ** FAQ---Hur-elprisklassificering-fungerar)**](FAQ--Hur-elprisklassificering-fungerar)
-
-https://github.com/JohanAlvedal/PumpSteer/wiki/FAQ-%E2%80%90-Hur-elprisklassificering-fungerar
-
----
-
-## 🚀 Quick Links
-- [📊 **Konfigurationshjälpare**](Konfigurationshjälpare) - *Inställningar för temperaturstyrning*
-- [🏗️ **Installation**](Installation och Grundkonfiguration) - *Kom igång med PumpSteer*
-- [🆘 **FAQ**](FAQ-‐-Hur-elprisklassificering-fungerar) - *Vanliga frågor och svar*
+- [💡 ** FAQ---Hur-elprisklassificering-fungerar)**](https://github.com/JohanAlvedal/PumpSteer/wiki/FAQ-%E2%80%90-Hur-elprisklassificering-fungerar
+)
 
 ---
 
