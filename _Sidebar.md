@@ -14,7 +14,7 @@
 ---
 
 ## ❓ Support & FAQ
-- [💡 **FAQ-‐-Hur-elprisklassificering-fungerar**](FAQ---Hur-elprisklassificering-fungerar)
+- [💡 ** https://github.com/JohanAlvedal/PumpSteer/wiki/FAQ-%E2%80%90-Hur-elprisklassificering-fungerar**](FAQ---Hur-elprisklassificering-fungerar)
 
 ---
 
