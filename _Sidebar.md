@@ -14,7 +14,7 @@
 ---
 
 ## ❓ Support & FAQ
-- [💡 **FAQ ‐ Hur elprisklassificering fungerar**](FAQ---Hur-elprisklassificering-fungerar)
+- [💡 **FAQ-‐-Hur-elprisklassificering-fungerar**](FAQ---Hur-elprisklassificering-fungerar)
 
 ---
 
