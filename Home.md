@@ -2,7 +2,7 @@
 
 # PumpSteer - Intelligent Värmepumpskontroll för Home Assistant
 
-PumpSteer är en avancerad Home Assistant-integration som optimerar din värmepump baserat på elpriser, väderprognos och maskininlärning. Systemet kan spara pengar genom att värma när elen är billig och undvika dyr uppvärmning.
+PumpSteer är en Home Assistant-integration som optimerar din värmepump baserat på elpriser, väderprognos och maskininlärning. Systemet kan spara pengar genom att värma när elen är billig och undvika dyr uppvärmning.
 
 ## 🎯 Vad gör PumpSteer?
 
@@ -85,7 +85,7 @@ Följ guiderna i denna ordning:
 - [ ] Låt systemet samla data (AI-inlärning)
 - [ ] Övervaka temperaturer och comfort
 - [ ] Justera aggressivitet vid behov
-- [ ] Aktivera Auto-Tune för automatisk optimering
+- [ ] Aktivera Auto-Tune för automatisk optimering ( inte 100% implementerat ännu )
 
 ---
 
@@ -122,7 +122,7 @@ Systemet värmer i förväg när det förutsäger:
 - **Förutsäger behov** och värmer i förväg
 - **Lär sig ditt hus** och optimerar över tid
 
-### 🤖 AI-fördelar:
+### 🤖 ML-fördelar:
 - **Automatisk optimering** av alla inställningar
 - **Kontinuerlig förbättring** baserat på prestanda
 - **Personliga rekommendationer** för ditt hus
@@ -138,18 +138,8 @@ Systemet värmer i förväg när det förutsäger:
 
 ---
 
-## ⚡ Senaste nytt
-
-**Version 1.3.1-beta:**
-- ✨ Förbättrad ML-algoritm med auto-tune
-- 🔧 Bättre pre-boost timing
-- 🐛 Bugfixar för stabilitet
-- 📊 Nya dashboard-komponenter
-
----
-
 **Redo att börja? Gå till [[📦 Installation och Grundkonfiguration](https://github.com/JohanAlvedal/PumpSteer/wiki/PumpSteer-%E2%80%90-Installation-och-Grundkonfiguration)](installation-guide)!**
 
 ---
 
-*Version: 1.3.1-beta | Författare: @johanalvedal | Licens: MIT*
+*Författare: @johanalvedal | Licens: MIT*
