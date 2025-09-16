@@ -176,7 +176,7 @@ input_number.pumpsteer_summer_threshold: 18°C  # När värme inte behövs
 
 ### Auto-tune (rekommenderat)
 ```yaml
-input_boolean.autotune_inertia: "on"  # Låt AI optimera automatiskt
+input_boolean.autotune_inertia: "on"  # Låt ML optimera automatiskt
 ```
 
 ---
