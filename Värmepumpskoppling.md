@@ -30,7 +30,7 @@
 <li><strong>Starta värmepumpen</strong> och testa grundfunktion</li>
 </ol>
 <h3>🏠 Konfiguration i Home Assistant:</h3>
-<p><strong>Lägg till OhmOnWifi-integrationen:</strong></p>
+<p><strong>Lägg till OhmOnWifi:</strong></p>
 <ul>
 <li>Installera Ohmigos Home Assistant-MQTT</li>
 <li>Konfigurera enligt deras dokumentation</li>
@@ -125,42 +125,6 @@ input_number.pumpsteer_aggressiveness: 2-4  # Balanserad approach
 input_number.house_inertia: 3.0-5.0
 input_number.pumpsteer_aggressiveness: 3-5  # Kan vara mycket aggressiv
 ```
-
-### Säsongsanpassning:
-```yaml
-automation:
-  - alias: "PumpSteer Säsongsanpassning"
-    trigger:
-      - platform: time
-        at: "06:00:00"
-    action:
-      - choose:
-          # Vinter - mer aggressiv
-          - conditions:
-              - condition: numeric_state
-                entity_id: sensor.real_outdoor_temperature
-                below: 0
-            sequence:
-              - service: input_number.set_value
-                target:
-                  entity_id: input_number.pumpsteer_aggressiveness
-                data:
-                  value: "{{ states('input_number.pumpsteer_aggressiveness') | float + 0.5 }}"
-          
-          # Vår/Höst - normal
-          - conditions:
-              - condition: numeric_state
-                entity_id: sensor.real_outdoor_temperature
-                above: 0
-                below: 15
-            sequence:
-              - service: input_number.set_value
-                target:
-                  entity_id: input_number.pumpsteer_aggressiveness
-                data:
-                  value: 3
-```
-
 ---
 
 ## ➡️ Nästa steg
