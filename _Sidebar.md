@@ -1,22 +1,16 @@
 # 📚 PumpSteer Documentation
 
-## 🏠 Navigation
 - [🏡 **Home**](Home)
-- [⚙️ **Konfigurationshjälpare**](Konfigurationshjälpare)
-
----
-
-## 📖 Instruktioner & Guider
-- [❄️ **Kort instruktion om "pre-cool"**](Kort-instruktion-om-“pre‐cool”)
 - [🔧 **Installation och Grundkonfiguration**](Installation-och-Grundkonfiguration)
 - [🔄 **Värmepumpskoppling**](Värmepumpskoppling)
 
 ---
 
-## ❓ Support & FAQ
-- [💡 ** FAQ---Hur-elprisklassificering-fungerar)**](https://github.com/JohanAlvedal/PumpSteer/wiki/FAQ-%E2%80%90-Hur-elprisklassificering-fungerar
+## ❓ FAQ
+- [💡 **Hur-elprisklassificering-fungerar**](https://github.com/JohanAlvedal/PumpSteer/wiki/FAQ-%E2%80%90-Hur-elprisklassificering-fungerar
 )
-
+- [❄️ **Kort instruktion om "pre-cool"**](Kort-instruktion-om-“pre‐cool”)
+- [⚙️ **Konfigurationshjälpare**](Konfigurationshjälpare)
 ---
 
 ## 📝 Senast uppdaterat
