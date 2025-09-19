@@ -7,7 +7,7 @@
 ---
 
 ## ❓ FAQ
-- [⚙️ **Hur fungerar Pumpsteer**](Konfigurationshjälpare)
+- [⚙️ **Hur fungerar Pumpsteer**](Hur-fungerar-PumpSteer)
 - [💡 **Hur-elprisklassificering-fungerar**](https://github.com/JohanAlvedal/PumpSteer/wiki/FAQ-%E2%80%90-Hur-elprisklassificering-fungerar
 )
 - [❄️ **Kort instruktion om "pre-cool"**](Kort-instruktion-om-“pre‐cool”)
