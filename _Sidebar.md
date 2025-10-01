@@ -12,7 +12,7 @@
 )
 - [❄️ **Kort instruktion om "pre-cool"**](Kort-instruktion-om-“pre‐cool”)
 - [⚙️ **Konfigurationshjälpare**](Konfigurationshjälpare)
-- [⚙️ **ML-adaptiv logik i PumpSteer**](ML-adaptiv-logik-i-PumpSteer-(Work-in-Progress))
+- [⚙️ **ML-adaptiv logik i PumpSteer**](https://github.com/JohanAlvedal/PumpSteer/wiki/ML%E2%80%90adaptiv-logik-i-PumpSteer)
 ---
 
 ## 📝 Senast uppdaterat
