@@ -74,7 +74,3 @@ ML-delen kan *inte* ge insikter, rekommendationer eller auto-tune om:
 
 Funktionaliteten är under utveckling. Vissa analyser, rekommendationer eller auto-tune kan vara ofärdiga, saknas, eller inte fungera i vissa installationer.  
 Det är därför normalt att du ibland får meddelanden om att analys eller insikt inte är tillgänglig ännu.
-
----
-
-**Har du frågor eller vill rapportera något som inte fungerar? Skapa gärna ett issue eller kontakta utvecklaren!**
