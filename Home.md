@@ -8,7 +8,6 @@ PumpSteer är en Home Assistant-integration som optimerar din värmepump baserat
 
 - **Smart temperaturkontroll** - Justerar värmepumpens "fake" utomhustemperatur för optimal drift
 - **Elprisoptimering** - Värmer när elen är billig, bromsar när den är dyr
-- **Pre-boost** - Värmar i förväg innan kalla och dyra perioder
 - **AI-lärande** - Lär sig ditt hus och optimerar automatiskt
 - **Semesterläge** - Sänker temperaturen automatiskt under semester
 
@@ -119,7 +118,6 @@ Systemet värmer i förväg när det förutsäger:
 
 ### 🏠 Komfortfördelar:
 - **Bibehåller önskad temperatur** med smart styrning
-- **Förutsäger behov** och värmer i förväg
 - **Lär sig ditt hus** och optimerar över tid
 
 ### 🤖 ML-fördelar:
@@ -134,7 +132,6 @@ Systemet värmer i förväg när det förutsäger:
 - 💬 **GitHub Issues:** [[Rapportera buggar](https://github.com/JohanAlvedal/pumpsteer/issues)](https://github.com/JohanAlvedal/pumpsteer/issues)
 - 📖 **Detaljerad dokumentation:** Använd navigationen ovan
 - 🏠 **Home Assistant Community:** [[Community Forum](https://community.home-assistant.io/)](https://community.home-assistant.io/)
-- 📱 **Discord/Slack:** [PumpSteer Community] (om tillgängligt)
 
 ---
 
