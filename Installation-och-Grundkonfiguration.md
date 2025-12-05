@@ -16,7 +16,7 @@ packages: !include_dir_named packages
 5. Starta om Home Assistant så att alla helper-entiteter skapas.
  
 ## 2. Temperaturprognos via blueprint (rek.)
-PumpSteer behöver timvisa prognoser i `input_text.hourly_forecast_temperatures`. I Home Assistant 2025.12 fungerar blueprint-importen oförändrat:
+PumpSteer behöver timvisa prognoser i `input_text.hourly_forecast_temperatures`. I Home Assistant 2025.12 fungerar blueprint-importen
  
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgist.githubusercontent.com%2FJohanAlvedal%2F48fb8b3e1ef5fc3a70b5c473be54e2fe%2Fraw%2Fpumpsteer_temperature_forcast.yaml)
  
