@@ -6,7 +6,7 @@ Detta är den viktigaste guiden - följ stegen exakt i denna ordning!
 
 ## 🚀 Installation (Steg för steg)
 
-### Steg 1: Installera Paketfilen (VIKTIGT FÖRST!)
+### Steg 1: Installera Paketfilen först (VIKTIGT!)
 
 **Innan du installerar PumpSteer måste du skapa alla nödvändiga helper-entiteter:**
 
